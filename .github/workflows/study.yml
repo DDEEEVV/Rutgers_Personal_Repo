@@ -1,0 +1,17 @@
+name: Check analysis
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_study
+      - run: python study.py
+      - run: python -c "from pathlib import Path; assert Path('docs/index.html').stat().st_size > 1000"
